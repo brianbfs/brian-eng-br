@@ -1,8 +1,13 @@
 ---
 /**
+ * Unused on the live pages until PUBLIC_FORM_ENDPOINT (and, for Web3Forms,
+ * PUBLIC_FORM_ACCESS_KEY) are set. The contact page currently uses a mailto
+ * link to contato@brian.eng.br. Keep this component so the form can be wired
+ * back in later.
+ *
  * TODO: After Brian creates a free Web3Forms or Formspree account,
  * set PUBLIC_FORM_ENDPOINT (and PUBLIC_FORM_ACCESS_KEY for Web3Forms)
- * at build time. Until then the form is visible but not submitted to a service.
+ * at build time, then render this component from pages/contact.astro again.
  */
 const endpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined)?.trim() || "";
 const accessKey = (import.meta.env.PUBLIC_FORM_ACCESS_KEY as string | undefined)?.trim() || "";

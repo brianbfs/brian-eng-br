@@ -417,3 +417,6 @@ article.essay h2 { font-size: 1.25rem; }
 .card-list + .card-list { margin-top: 1rem; }
 
 .inline-links { margin-top: 1.75rem; }
+
+.mailto-block { margin: 1.5rem 0 0.75rem; }
+.mailto-block .btn { font-size: 1rem; }

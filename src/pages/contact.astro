@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import ContactForm from "../components/ContactForm.astro";
 import { site } from "../data/site";
 
 const description =
   "Contact Brian Silva, PMP, about podcasts, interviews, speaking, mentoring, or other collaboration.";
+const email = "contato@brian.eng.br";
 ---
 
 <Base
@@ -24,12 +24,14 @@ const description =
       program delivery, hiring and interviews, and strategic thinking on complex
       programs.
     </p>
-    <p>If that is you, use the form. I read it myself.</p>
+    <p>If that is you, email me at {email}.</p>
     <p>
       {site.disclaimer} I do not discuss confidential project detail, and I cannot
       speak for my employer.
     </p>
-    <h2>Contact form</h2>
-    <ContactForm />
+    <p class="mailto-block">
+      <a class="btn btn-primary" href={`mailto:${email}`}>Email {email}</a>
+    </p>
+    <p class="muted">Replies come from {email}.</p>
   </div>
 </Base>
