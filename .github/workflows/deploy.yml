@@ -1,9 +1,11 @@
 # Deploys this site to GitHub Pages.
-# Default: staging (project URL https://<user>.github.io/<repo>/) with noindex.
-# For the custom domain later, set repository Variables:
+# Production (custom domain) uses repository Variables:
 #   BASE_PATH=/
 #   SITE_NOINDEX=false
-# Do not add a CNAME file until the DNS cutover is approved.
+# SHOW_FUTURE_POSTS defaults from SITE_NOINDEX (false in production), so
+# future-dated posts stay hidden until their America/New_York date.
+# The public/CNAME file is www.brian.eng.br. Do not change registro.br DNS
+# from this workflow.
 #
 # A daily schedule rebuilds so dated blog posts go live automatically once
 # their America/New_York calendar date arrives (see README).
@@ -46,23 +48,25 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Staging defaults
+      - name: Resolve build flags
         run: |
           if [ -z "${BASE_PATH}" ]; then
-            echo "BASE_PATH=/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
             BASE_PATH="/${GITHUB_REPOSITORY#*/}"
           fi
           if [ -z "${SITE_NOINDEX}" ]; then
-            echo "SITE_NOINDEX=true" >> "$GITHUB_ENV"
             SITE_NOINDEX=true
           fi
           if [ -z "${SHOW_FUTURE_POSTS}" ]; then
             if [ "${SITE_NOINDEX}" = "true" ]; then
-              echo "SHOW_FUTURE_POSTS=true" >> "$GITHUB_ENV"
+              SHOW_FUTURE_POSTS=true
             else
-              echo "SHOW_FUTURE_POSTS=false" >> "$GITHUB_ENV"
+              SHOW_FUTURE_POSTS=false
             fi
           fi
+          echo "BASE_PATH=${BASE_PATH}" >> "$GITHUB_ENV"
+          echo "SITE_NOINDEX=${SITE_NOINDEX}" >> "$GITHUB_ENV"
+          echo "SHOW_FUTURE_POSTS=${SHOW_FUTURE_POSTS}" >> "$GITHUB_ENV"
+          echo "Building with BASE_PATH=${BASE_PATH} SITE_NOINDEX=${SITE_NOINDEX} SHOW_FUTURE_POSTS=${SHOW_FUTURE_POSTS}"
         env:
           BASE_PATH: ${{ vars.BASE_PATH }}
           SITE_NOINDEX: ${{ vars.SITE_NOINDEX }}
