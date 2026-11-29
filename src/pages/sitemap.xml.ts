@@ -1,9 +1,10 @@
 import type { APIRoute } from "astro";
+import { getBlogPosts, postPath } from "../data/blog";
 import { canonicalUrl } from "../data/site";
 
 export const prerender = true;
 
-const paths = [
+const staticPaths = [
   "/",
   "/about",
   "/bio",
@@ -15,7 +16,9 @@ const paths = [
   "/contact",
 ];
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const posts = await getBlogPosts();
+  const paths = [...staticPaths, ...posts.map((post) => postPath(post))];
   const urls = paths
     .map(
       (path) =>

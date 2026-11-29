@@ -1,0 +1,61 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { canonicalUrl } from "../../data/site";
+import {
+  formatPostDate,
+  getBlogPosts,
+  postPath,
+  postSlug,
+  toIsoDate,
+  type BlogPost,
+} from "../../data/blog";
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts();
+  return posts.map((post) => ({
+    params: { slug: postSlug(post) },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const path = postPath(post);
+const formatted = formatPostDate(post.data.date);
+const iso = toIsoDate(post.data.date);
+
+const article = {
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: iso,
+  author: { "@type": "Person", name: "Brian Silva", honorificSuffix: "PMP" },
+  mainEntityOfPage: canonicalUrl(path),
+};
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  path={path}
+  ogType="article"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Writing", path: "/mentoring" },
+    { name: post.data.title, path },
+  ]}
+  schema={article}
+>
+  <article class="prose-wrap essay">
+    <h1>{post.data.title}</h1>
+    <p class="muted post-meta">
+      <time datetime={iso}>{formatted}</time>
+    </p>
+    <Content />
+  </article>
+</Base>

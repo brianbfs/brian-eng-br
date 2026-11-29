@@ -2,6 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import { withBase } from "../../data/site";
 import { mentoringIntro, mentoringPersonalNote, writing } from "../../data/writing";
+import { getBlogPosts, formatPostDate, postPath, toIsoDate } from "../../data/blog";
+
+const posts = await getBlogPosts();
 
 const description =
   "Essays and notes by Brian Silva, PMP, on behavioral interviews, strategic thinking, cloud basics, and infrastructure program leadership.";
@@ -20,6 +23,28 @@ const description =
     <h1>Writing</h1>
     <p>{mentoringIntro}</p>
     <p>{mentoringPersonalNote}</p>
+    <p class="muted">
+      <a href={withBase("/rss.xml")}>RSS feed</a>
+    </p>
+
+    {
+      posts.length > 0 && (
+        <ul class="card-list">
+          {posts.map((post) => (
+            <li class="card">
+              <h2>
+                <a href={withBase(postPath(post))}>{post.data.title}</a>
+              </h2>
+              <p class="muted post-meta">
+                <time datetime={toIsoDate(post.data.date)}>{formatPostDate(post.data.date)}</time>
+              </p>
+              <p class="muted">{post.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
     <ul class="card-list">
       {
         writing.map((item) => (
@@ -32,6 +57,7 @@ const description =
         ))
       }
     </ul>
+
     <p>
       If you want to talk about a podcast, an interview, or mentoring, use the
       <a href={withBase("/contact")}>contact page</a>.

@@ -101,6 +101,7 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="sitemap" href={withBase("/sitemap.xml")} />
+    <link rel="alternate" type="application/rss+xml" title="Writing · Brian Silva, PMP" href={withBase("/rss.xml")} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>

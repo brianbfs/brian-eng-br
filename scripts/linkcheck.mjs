@@ -2,6 +2,9 @@
 /**
  * Checks internal links in the built preview/ directory.
  * Usage: node scripts/linkcheck.mjs [preview-dir]
+ *
+ * Relative links are resolved the way browsers do for trailingSlash: "never"
+ * (the page URL has no trailing slash, so the last path segment is a file).
  */
 import { readdir, readFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -28,6 +31,14 @@ const hrefRe = /(?:href|src)="([^"]+)"/g;
 let errors = 0;
 const checked = new Set();
 
+function pageUrlPath(fromFile) {
+  const rel = path.relative(root, fromFile).split(path.sep).join("/");
+  if (rel === "index.html") return "/";
+  if (rel.endsWith("/index.html")) return `/${rel.slice(0, -"/index.html".length)}`;
+  if (rel.endsWith(".html")) return `/${rel.slice(0, -".html".length)}`;
+  return `/${rel}`;
+}
+
 function resolveLocal(fromFile, href) {
   if (
     href.startsWith("http://") ||
@@ -40,13 +51,13 @@ function resolveLocal(fromFile, href) {
   }
   const clean = href.split("#")[0].split("?")[0];
   if (!clean) return null;
-  let target;
+  let pathname;
   if (clean.startsWith("/")) {
-    target = path.join(root, clean.replace(/^\//, ""));
+    pathname = clean;
   } else {
-    target = path.resolve(path.dirname(fromFile), clean);
+    pathname = new URL(clean, `https://example.com${pageUrlPath(fromFile)}`).pathname;
   }
-  return target;
+  return path.join(root, pathname.replace(/^\//, ""));
 }
 
 function existsAsPage(target) {
