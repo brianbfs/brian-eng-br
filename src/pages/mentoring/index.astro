@@ -1,10 +1,10 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { withBase } from "../../data/site";
-import { mentoringIntro, writing } from "../../data/writing";
+import { mentoringIntro, mentoringPersonalNote, writing } from "../../data/writing";
 
 const description =
-  "Writing and mentoring notes from Brian Silva, PMP, on Amazon interviews, strategic thinking, and cloud computing concepts.";
+  "Essays and notes by Brian Silva, PMP, on behavioral interviews, strategic thinking, cloud basics, and infrastructure program leadership.";
 ---
 
 <Base
@@ -19,6 +19,7 @@ const description =
   <div class="prose-wrap">
     <h1>Writing</h1>
     <p>{mentoringIntro}</p>
+    <p>{mentoringPersonalNote}</p>
     <ul class="card-list">
       {
         writing.map((item) => (
@@ -31,5 +32,9 @@ const description =
         ))
       }
     </ul>
+    <p>
+      If you want to talk about a podcast, an interview, or mentoring, use the
+      <a href={withBase("/contact")}>contact page</a>.
+    </p>
   </div>
 </Base>

@@ -401,3 +401,19 @@ article.essay h2 { font-size: 1.25rem; }
   font-size: 0.85rem;
   border-bottom: 1px solid var(--border);
 }
+
+.prose-wrap ul,
+.prose-wrap ol {
+  margin: 0 0 1rem;
+  padding-left: 1.3rem;
+}
+
+.prose-wrap li { margin: 0 0 0.45rem; }
+
+.post-meta { margin: 0 0 1.35rem; font-size: 0.95rem; }
+
+.card .post-meta { margin: 0 0 0.4rem; }
+
+.card-list + .card-list { margin-top: 1rem; }
+
+.inline-links { margin-top: 1.75rem; }

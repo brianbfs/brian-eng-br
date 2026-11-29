@@ -1,25 +1,37 @@
-/** Mentoring/writing index copy from https://www.brian.eng.br/mentoring (audited 29 Nov 2026). */
+/** Evergreen essays listed on home and the writing index. New dated posts live in the blog collection. */
 
 export const mentoringIntro =
-  "Explore a wealth of insights and lessons learned throughout my career journey. From navigating complex projects to mastering leadership challenges, my mentoring space is dedicated to sharing actionable advice and valuable resources. Whether you're starting out in your career or aiming to elevate your leadership skills, discover practical tips and strategies that can empower your professional growth. Join me on this journey of continuous learning and achievement. Let's unlock our full potential together.";
+  "Notes from the work: how to interview without repeating yourself, how to think strategically when the path is unclear, and the basic ideas behind cloud and data center delivery.";
 
-export const writing = [
+export const mentoringPersonalNote =
+  "This is personal writing. It is not official guidance from my employer.";
+
+export type Essay = {
+  href: string;
+  title: string;
+  blurb: string;
+};
+
+export const writing: Essay[] = [
   {
     href: "/mentoring/amazon-interview",
     title: "The Amazon Interview: Stand Out with Unique Contributions and Leadership Principles",
     blurb:
-      "Discover how to effectively showcase your skills and experiences to ace your Amazon interview and align with the company's core values.",
+      "How to bring distinct examples, clear personal actions, and a tight STAR structure to a behavioral interview.",
   },
   {
     href: "/mentoring/thinking-strategically",
     title: "Thinking Strategically",
     blurb:
-      'Discover how embracing strategic thinking can transform your career, with insights from "Thinking Strategically" and my experiences at Amazon.',
+      "What I took from Harvard Business Review’s Thinking Strategically, and how I use it as a working habit.",
   },
   {
     href: "/mentoring/cloud-computing",
-    title: "Basic Cloud Computing concepts",
+    title: "Basic Cloud Computing Concepts",
     blurb:
-      "Dive into the fundamental building blocks that drive modern digital transformation. This comprehensive guide breaks down cloud computing's core concepts in clear, accessible terms.",
+      "A short, plain-language guide to cloud service and deployment models, with a downloadable PDF.",
   },
-] as const;
+];
+
+/** Essay slugs that must not be overwritten by the blog collection. */
+export const reservedEssaySlugs = writing.map((item) => item.href.replace("/mentoring/", ""));

@@ -1,14 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, aboutParagraphs, withBase } from "../data/site";
+import { site, withBase } from "../data/site";
 import { writing } from "../data/writing";
 
 const description =
-  "Brian Silva, PMP, is a Senior Infrastructure Technical Program Manager at Amazon Web Services (2015-present), leading data center build projects from design through deployment.";
+  "Brian Silva, PMP, is a Senior Infrastructure Technical Program Manager at Amazon Web Services (2015–present). He writes about interviews, strategic thinking, and data center program delivery.";
 ---
 
 <Base
-  title={site.name}
+  title="Brian Silva, PMP — Infrastructure program leader"
   description={description}
   path="/"
   breadcrumbs={[{ name: "Home", path: "/" }]}
@@ -27,14 +27,19 @@ const description =
         <li>{site.employer} ({site.tenure})</li>
       </ul>
       <div class="actions">
-        <a class="btn btn-primary" href={withBase("/about")}>About</a>
+        <a class="btn btn-primary" href={withBase("/mentoring")}>Writing</a>
         <a class="btn btn-secondary" href={withBase("/contact")}>Contact</a>
       </div>
     </section>
 
     <section aria-labelledby="about-heading">
-      <h2 id="about-heading">About Me</h2>
-      <p>{aboutParagraphs[0]}</p>
+      <h2 id="about-heading">About</h2>
+      <p>
+        I lead data center build programs from conceptual design feasibility through
+        implementation, testing, and deployment. I also write about how that work
+        actually gets done: interviews and hiring, strategic thinking, and program
+        leadership on complex infrastructure.
+      </p>
       <p>
         <a href={withBase("/about")}>Read the full bio</a>
       </p>

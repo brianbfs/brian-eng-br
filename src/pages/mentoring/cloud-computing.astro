@@ -2,9 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import { withBase } from "../../data/site";
 
-const title = "Basic Cloud Computing concepts";
+const title = "Basic Cloud Computing Concepts";
 const description =
-  "A beginner's guide to cloud computing concepts, shared as a downloadable PDF.";
+  "A plain-language introduction to cloud computing: core characteristics, IaaS, PaaS, and SaaS, deployment models, benefits, and security — plus a downloadable beginner’s guide.";
 const pdfPath = withBase("/files/Understanding-Cloud-Computing-A-Beginners-Guide.pdf");
 
 const article = {
@@ -17,30 +17,127 @@ const article = {
 ---
 
 <Base
-  title="Cloud Computing"
+  title={title}
   description={description}
   path="/mentoring/cloud-computing"
   ogType="article"
   breadcrumbs={[
     { name: "Home", path: "/" },
     { name: "Writing", path: "/mentoring" },
-    { name: "Cloud Computing", path: "/mentoring/cloud-computing" },
+    { name: "Basic Cloud Computing Concepts", path: "/mentoring/cloud-computing" },
   ]}
   schema={article}
 >
   <article class="prose-wrap essay">
-    <h1>Basic Cloud Computing concepts</h1>
+    <h1>Basic Cloud Computing Concepts</h1>
     <p>
-      Dive into the fundamental building blocks that drive modern digital transformation.
-      This comprehensive guide breaks down cloud computing's core concepts in clear, accessible terms.
+      Cloud computing is a way to use servers, storage, databases, networking, and
+      software over the internet, instead of standing all of that up yourself. This
+      page is a short overview. The PDF goes a little deeper, in the same plain
+      language.
     </p>
     <p>
-      <a href={pdfPath}>Download Understanding Cloud Computing: A Beginner's Guide (PDF)</a>
+      Opinions are my own and do not represent my employer. This is a beginner’s
+      explainer, not a product recommendation and not a description of any internal
+      system.
+    </p>
+
+    <h2>What it is</h2>
+    <p>
+      The usual idea is on-demand access to shared computing resources: you
+      provision what you need, from a broad set of devices, and you pay for what you
+      use. Capacity can be scaled up or down. That model became widely visible in
+      the 2000s and is now ordinary infrastructure for organizations of every size.
+    </p>
+
+    <h2>Five characteristics you will hear</h2>
+    <ul>
+      <li>
+        <strong>On-demand self-service</strong> — you can provision resources
+        without opening a ticket for every increment.
+      </li>
+      <li>
+        <strong>Broad network access</strong> — services are reached over the
+        network from laptops, phones, and workstations.
+      </li>
+      <li>
+        <strong>Resource pooling</strong> — many customers share a pool; assignment
+        changes with demand.
+      </li>
+      <li>
+        <strong>Rapid elasticity</strong> — capacity can expand or shrink quickly.
+      </li>
+      <li>
+        <strong>Measured service</strong> — usage is metered, which is what makes
+        “pay for what you use” possible.
+      </li>
+    </ul>
+
+    <h2>Service models</h2>
+    <ul>
+      <li>
+        <strong>IaaS (Infrastructure as a Service):</strong> fundamental resources
+        such as virtual machines and storage. You manage more of the stack.
+      </li>
+      <li>
+        <strong>PaaS (Platform as a Service):</strong> a place to deploy applications
+        without running the underlying servers yourself.
+      </li>
+      <li>
+        <strong>SaaS (Software as a Service):</strong> a complete application
+        delivered in the browser, with no local install to maintain.
+      </li>
+    </ul>
+    <p>
+      These are levels of responsibility, not moral categories. The right one
+      depends on what you need to control.
+    </p>
+
+    <h2>Deployment models</h2>
+    <ul>
+      <li>
+        <strong>Public cloud:</strong> shared infrastructure from a provider, useful
+        when you want reach and elasticity.
+      </li>
+      <li>
+        <strong>Private cloud:</strong> infrastructure reserved for one organization,
+        often chosen for a specific control or compliance need.
+      </li>
+      <li>
+        <strong>Hybrid:</strong> a mix, when some work stays private and some runs
+        in public capacity.
+      </li>
+      <li>
+        <strong>Multi-cloud:</strong> more than one provider, usually to avoid a
+        single point of dependence or to pick services à la carte.
+      </li>
+    </ul>
+
+    <h2>Why organizations use it</h2>
+    <p>
+      The usual arguments are cost (less upfront hardware), scale (capacity when you
+      need it), flexibility (faster access to a service than a long procurement), and
+      recovery (backup and restore as a designed service, not an afterthought). None
+      of those benefits are automatic. They depend on how the environment is designed
+      and run.
+    </p>
+
+    <h2>Security, in brief</h2>
+    <p>
+      Providers typically offer encryption, identity and access control (including
+      multi-factor authentication and role-based access), and a set of compliance
+      attestations. The important idea for a beginner is shared responsibility: the
+      provider secures some layers; you remain responsible for others, including
+      access and data. Read the model for the service you are actually using.
+    </p>
+
+    <p>
+      <a href={pdfPath}>Download <cite>Understanding Cloud Computing: A Beginner’s Guide</cite> (PDF)</a>
     </p>
     <p class="muted">
-      The original file on the live site was named
-      <code>2Understanding-Cloud-Computing-A-Beginners-Guide.pdf</code>
-      and was embedded from Google Drive. It is hosted here as a first-party file.
+      The original file on the live site was a Google Drive embed named
+      <code>2Understanding-Cloud-Computing-A-Beginners-Guide.pdf</code>.
+      It is hosted here as a first-party file.
     </p>
   </article>
 </Base>

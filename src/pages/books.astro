@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site } from "../data/site";
+import { withBase } from "../data/site";
 import { books } from "../data/books";
 
 const description =
-  "A curated list of books that have influenced Brian Silva's professional journey, with Amazon Associates links and a disclosure.";
+  "Books that have shaped Brian Silva’s thinking on programs, decisions, and leadership, with Amazon Associates links and a disclosure.";
 ---
 
 <Base
@@ -19,16 +19,14 @@ const description =
   <div class="prose-wrap">
     <h1>Books</h1>
     <p>
-      Here, you'll find a curated list of my favorite reads that have significantly
-      influenced my mental model and professional journey. Each book on this list
-      offers valuable insights, practical advice, and inspiring stories that can
-      help you thrive in your personal and professional life. Whether you're looking
-      to enhance your leadership skills, deepen your technical knowledge, or find
-      motivation for your next big project, these recommendations are sure to provide
-      you with the guidance and inspiration you need. Dive in and discover the wisdom
-      these books have to offer!
+      These books have shaped how I think about risk, decisions, and leadership.
+      If a title is useful, read it. There is no required stack.
     </p>
-    <p>{site.associatesDisclosure}</p>
+    <p>
+      <strong>Disclosure:</strong> If you buy through the links below, I may earn an
+      Amazon Associates fee, typically 4% to 8% of the purchase price. You are
+      welcome to buy the book another way.
+    </p>
     <ol class="book-list">
       {
         books.map((book) => (
@@ -36,7 +34,15 @@ const description =
             <a href={book.href} rel="noopener noreferrer sponsored">
               {book.title}
             </a>
-            <p>{book.blurb}</p>
+            <p>
+              {book.blurb}
+              {book.related ? (
+                <>
+                  {" "}
+                  I wrote about this one <a href={withBase(book.related.href)}>here</a>.
+                </>
+              ) : null}
+            </p>
           </li>
         ))
       }

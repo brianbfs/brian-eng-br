@@ -1,79 +1,78 @@
 /**
- * Book list copied from https://www.brian.eng.br/books (audited 29 Nov 2026).
- * Affiliate short links are kept verbatim.
+ * Book list from the approved books draft. Affiliate short links are unchanged
+ * from https://www.brian.eng.br/books (audited 29 Nov 2026).
  *
- * Title change: "The 7 habits of HEP" is shown as "The 7 Habits of Highly Effective People"
- * after confirming the linked Amazon product
- * (amzn.to/4cNLc05 → amazon.com/Habits-Highly-Effective-People-Powerful-ebook).
- * Other titles are left as they appear on the live site.
+ * "How to read any body" keeps the live heading until Brian confirms the
+ * proposed display title "How to Read Anyone" (the Associates link goes to a
+ * "Body Language / How to Read" edition). See /workspace/site-revamp/HELD-ITEMS.md.
  */
 export type Book = {
   title: string;
   blurb: string;
   href: string;
-  titleNote?: string;
+  related?: { href: string; label: string };
 };
 
 export const books: Book[] = [
   {
     title: "Skin in the Game",
-    blurb: "A must-read on risk, accountability, and decision-making in complex systems.",
+    blurb: "Risk, accountability, and decision-making in complex systems.",
     href: "https://amzn.to/3VWTzzR",
   },
   {
-    title: "Black Swan",
-    blurb: "Essential insight into rare, unpredictable events shaping our world.",
+    title: "The Black Swan",
+    blurb: "Rare, unpredictable events, and why they matter more than we pretend.",
     href: "https://amzn.to/3W89pc5",
   },
   {
-    title: "AntiFragile",
-    blurb: "Learn to thrive and grow stronger from disorder and challenges.",
+    title: "Antifragile",
+    blurb: "How some systems get stronger under stress.",
     href: "https://amzn.to/3YbwY5t",
   },
   {
     title: "Principles",
-    blurb: "Insights on achieving success through radical transparency and systematic principles.",
+    blurb: "A systematic, often blunt, approach to work and decisions.",
     href: "https://amzn.to/3VVMvTR",
   },
   {
     title: "Decisive",
-    blurb: "Strategies for making better decisions by overcoming common cognitive biases.",
+    blurb: "Practical ways to make better decisions and avoid the usual traps.",
     href: "https://amzn.to/4eLEaLr",
   },
   {
     title: "How to read any body",
-    blurb: "Unlock the secrets of nonverbal communication for better understanding in interactions.",
+    blurb: "Nonverbal communication.",
     href: "https://amzn.to/3VWUFvt",
   },
   {
-    title: "How to talk to anybody",
-    blurb: "Master effective communication skills for connecting with anyone effortlessly.",
+    title: "How to Talk to Anybody",
+    blurb: "Everyday conversation skills.",
     href: "https://amzn.to/3XUbDNI",
   },
   {
     title: "The 7 Habits of Highly Effective People",
-    blurb: "Timeless principles for personal and professional effectiveness and growth.",
+    blurb: "A durable set of personal-effectiveness principles.",
     href: "https://amzn.to/4cNLc05",
-    titleNote: "Shown on the live site as “The 7 habits of HEP”.",
   },
   {
     title: "Meditations",
-    blurb: "Timeless wisdom on stoicism, resilience, and self-reflection for modern readers.",
+    blurb: "Stoic notes on judgment, restraint, and self-review.",
     href: "https://amzn.to/4bsEawQ",
   },
   {
     title: "The Psychology of Money",
-    blurb: "Insightful perspectives on money management and financial decision-making strategies",
+    blurb: "Behavior, not formulas, around money and risk.",
     href: "https://amzn.to/3WcrNk8",
   },
   {
     title: "Start with Why",
-    blurb: "Discover the power of purpose-driven leadership and meaningful organizational success.",
+    blurb: "Purpose as a way to lead, not a slogan.",
     href: "https://amzn.to/3zuxiBZ",
   },
   {
     title: "Thinking Strategically",
-    blurb: "Essential strategies for strategic thinking and decision-making from Harvard Business Review.",
+    blurb: "Harvard Business Review on strategy and interactive decisions.",
     href: "https://amzn.to/3zyfupz",
+    related: { href: "/mentoring/thinking-strategically", label: "I wrote about this one here." },
   },
 ];

@@ -11,9 +11,8 @@ const configured = Boolean(endpoint);
 
 {!configured && (
   <p class="form-note" role="status">
-    This staging preview does not send messages yet. The form will be connected
-    to a free form service (Web3Forms or Formspree) before the site goes live.
-    Configuration keys are documented in the project file env.example.
+    This preview does not send messages yet. Before go-live, the form will use a
+    free service (Web3Forms or Formspree) and deliver to my mailbox.
   </p>
 )}
 
@@ -36,8 +35,8 @@ const configured = Boolean(endpoint);
     <input type="email" name="email" autocomplete="email" required />
   </label>
   <label>
-    <span>Comments</span>
-    <textarea name="comments" rows="6"></textarea>
+    <span>Comments <span class="req" aria-hidden="true">*</span></span>
+    <textarea name="comments" rows="6" required></textarea>
   </label>
   <button class="btn btn-primary" type="submit" disabled={!configured}>
     {configured ? "Submit" : "Submit (not connected yet)"}

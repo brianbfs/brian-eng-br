@@ -1,13 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
 
-const title = "The Amazon Interview: Stand Out with Unique Contributions and Leadership Principles";
+const title = "The Amazon Interview";
 const description =
-  "Insights from interviewing at Amazon: unique contributions, Leadership Principles, and the STAR method for behavioral interviews.";
+  "A personal take on behavioral interviews: distinct examples, clear personal actions, Leadership Principles as a public framework, and a tight STAR structure.";
 
 const article = {
   "@type": "Article",
-  headline: title,
+  headline: "The Amazon Interview: Stand Out with Unique Contributions and Leadership Principles",
   description,
   author: { "@type": "Person", name: "Brian Silva", honorificSuffix: "PMP" },
   mainEntityOfPage: "https://www.brian.eng.br/mentoring/amazon-interview",
@@ -15,77 +15,98 @@ const article = {
 ---
 
 <Base
-  title="Amazon Interview"
+  title={title}
   description={description}
   path="/mentoring/amazon-interview"
   ogType="article"
   breadcrumbs={[
     { name: "Home", path: "/" },
     { name: "Writing", path: "/mentoring" },
-    { name: "Amazon Interview", path: "/mentoring/amazon-interview" },
+    { name: "The Amazon Interview", path: "/mentoring/amazon-interview" },
   ]}
   schema={article}
 >
   <article class="prose-wrap essay">
-    <h1>Amazon Interview</h1>
-    <p class="lede"><strong>Stand Out with Unique Contributions and Leadership Principles</strong></p>
+    <h1>The Amazon Interview</h1>
+    <p class="lede"><strong>Stand out with unique contributions and Leadership Principles</strong></p>
 
     <p>
-      As someone who has conducted numerous interviews at Amazon, I've noticed a common struggle among candidates: the challenge of avoiding repetition and showcasing unique contributions effectively. Amazon’s interview process is rigorous, designed to identify individuals who not only fit the role but also embody our core leadership principles. To help you prepare and succeed, here are key insights into what we look for and how you can stand out.
+      I have interviewed a lot of candidates. The pattern I see most often is not a
+      lack of experience. It is repetition: the same story, slightly rephrased, used
+      to answer every question. That makes it hard to see the breadth of someone’s
+      work.
+    </p>
+    <p>
+      What follows is my own advice, from the interviewer’s side of the table. It is
+      not official Amazon hiring guidance. Amazon publishes its own interview
+      resources; use those as well. Opinions are my own and do not represent my
+      employer.
     </p>
 
-    <h2>Focus on Your Unique Contributions</h2>
+    <h2>Focus on your unique contributions</h2>
+    <ul>
+      <li>
+        <strong>Diverse examples.</strong> Prepare stories from different roles and
+        projects. If every answer points at the same incident, you are hiding most of
+        your experience.
+      </li>
+      <li>
+        <strong>Specific actions.</strong> Say what <em>you</em> did. “We delivered”
+        is not a contribution. The follow-up question will be “What was your part?” —
+        answer it the first time.
+      </li>
+      <li>
+        <strong>Measurable outcomes.</strong> Where you can, say what changed. A
+        percentage, a cost avoided, a date met, a defect caught. If you cannot share a
+        number, describe the observable result without inventing one.
+      </li>
+    </ul>
+
+    <h2>Use the Leadership Principles as a public framework</h2>
     <p>
-      One of the most common pitfalls candidates encounter is the tendency to recycle the same examples for different questions. This can make it difficult for interviewers to gauge the breadth and depth of your experience. Instead, focus on highlighting your unique contributions in various scenarios. Here’s how:
+      Amazon’s <a href="https://www.amazon.jobs/content/en/our-workplace/leadership-principles" rel="noopener noreferrer">Leadership Principles</a> are published, and interviews often map to them. I am not going to recite them as company doctrine. I will tell you how I listen for a few of them:
     </p>
+    <ul>
+      <li>
+        <strong>Customer Obsession:</strong> When did you change the work because of
+        a real user or stakeholder need, not because the ticket said so?
+      </li>
+      <li>
+        <strong>Ownership:</strong> When did you pick up a problem that was not
+        neatly assigned to you, and stay with it until it was closed?
+      </li>
+      <li>
+        <strong>Invent and Simplify:</strong> When did you remove a step, a handoff,
+        or a complication, rather than add a process?
+      </li>
+      <li>
+        <strong>Dive Deep:</strong> When did the detail you checked change the
+        decision?
+      </li>
+      <li>
+        <strong>Deliver Results:</strong> When did you finish the thing, on a hard
+        date, and what tradeoff did you make to do it?
+      </li>
+    </ul>
     <p>
-      <strong>Diverse Examples:</strong> Prepare a variety of examples from different roles or projects to illustrate your skills and adaptability. This shows your ability to apply your expertise in various contexts.
-    </p>
-    <p>
-      <strong>Specific Actions:</strong> Clearly articulate the actions you personally took in each situation. Avoid vague descriptions and focus on specific steps you initiated and executed. This clarity helps interviewers understand your direct impact.
-    </p>
-    <p>
-      <strong>Measurable Outcomes:</strong> Whenever possible, quantify the results of your actions. Use metrics to demonstrate the significance of your contributions. For instance, mention percentage increases in efficiency, cost savings, or any other tangible results.
+      If you only memorize the names of the principles, it will show. If you have
+      real stories, the mapping is easy.
     </p>
 
-    <h2>Demonstrate Leadership Principles</h2>
+    <h2>Prepare for behavioral questions with STAR</h2>
     <p>
-      Amazon’s interview process heavily emphasizes the company's Leadership Principles. These principles are integral to the culture and decision-making processes. Here’s how to align your responses with some of these principles:
+      Behavioral questions ask what you did, not what you would do. STAR (Situation,
+      Task, Action, Result) is a useful check:
     </p>
+    <ul>
+      <li><strong>Situation:</strong> the context, briefly.</li>
+      <li><strong>Task:</strong> what you were responsible for.</li>
+      <li><strong>Action:</strong> the steps you took.</li>
+      <li><strong>Result:</strong> what happened, and what you learned.</li>
+    </ul>
     <p>
-      <strong>Customer Obsession:</strong> Show how you prioritize customer needs and deliver high-quality results. Discuss instances where you went above and beyond to meet customer expectations.
+      Amazon also publishes interview-prep material on <a href="https://www.amazon.jobs/" rel="noopener noreferrer">amazon.jobs</a>. Use those materials to your advantage. Practice out loud. Record yourself. Then review whether the STAR structure is actually crisp, or only in your notes. Pick the anecdotes that show distinct contributions, and stop rehearsing the rest.
     </p>
-    <p>
-      <strong>Ownership:</strong> Illustrate your ability to take ownership of projects and drive them to completion. Highlight situations where you identified a problem, took initiative, and implemented a solution.
-    </p>
-    <p>
-      <strong>Invent and Simplify:</strong> Share examples of how you have contributed to innovation or process improvement. Demonstrate your ability to think creatively and simplify complex problems.
-    </p>
-    <p>
-      <strong>Dive Deep:</strong> Provide evidence of your attention to detail and thorough understanding of your work. Discuss how you approach problems methodically and ensure accuracy in your tasks.
-    </p>
-    <p>
-      <strong>Deliver Results:</strong> Emphasize your track record of meeting or exceeding goals. Use specific examples to show how you consistently deliver high-quality results, even under tight deadlines or challenging conditions.
-    </p>
-
-    <h2>Preparing for the Behavioral Interview</h2>
-    <p>
-      Amazon’s interviews often include behavioral questions, which require you to explain past experiences. The STAR method (Situation, Task, Action, Result) is an effective framework for structuring your responses:
-    </p>
-    <p>
-      <strong>Situation:</strong> Describe the context within which you performed a task or faced a challenge.
-    </p>
-    <p>
-      <strong>Task:</strong> Explain the task you were responsible for.
-    </p>
-    <p>
-      <strong>Action:</strong> Detail the specific actions you took to address the task or challenge.
-    </p>
-    <p>
-      <strong>Result:</strong> Share the outcomes or results of your actions, emphasizing what you achieved and learned.
-    </p>
-    <p>
-      Amazon offers resources to prepare you for the interview process. Use these materials on your advantage, keep training (repeat out loud, record your answers, review if when you speak there's a crisp STAR structure), select the best anecdotes that demonstrate your relevant contributions. By doing these simple steps, your performance will be much more aligned with the interviewer expectations, letting the focus only on the core of the job.
-    </p>
+    <p>Do that, and the interview can be about the work — which is the point.</p>
   </article>
 </Base>

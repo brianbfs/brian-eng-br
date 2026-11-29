@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { site, aboutParagraphs } from "../data/site";
+import { site, withBase } from "../data/site";
 import aboutPhoto from "../assets/about.jpg";
 ---
 
@@ -20,6 +20,37 @@ import aboutPhoto from "../assets/about.jpg";
       quality={80}
     />
   </figure>
-  <h2>About Me</h2>
-  {aboutParagraphs.map((p) => <p>{p}</p>)}
+  <p>
+    I am an infrastructure program leader. Since 2015 I have worked at Amazon Web
+    Services on data center delivery — taking build programs from conceptual design
+    feasibility through implementation, testing, and deployment.
+  </p>
+  <p>
+    The work is cross-functional by nature: engineering, construction, operations,
+    and a long list of competing priorities. My job is to keep the program honest —
+    scope, schedule, risk, and decisions — and to move it without waiting for
+    perfect certainty.
+  </p>
+  <p>
+    I care about craft more than slogans. That means clear communication, a bias
+    for useful structure (not paperwork for its own sake), and enough mechanical
+    and electrical literacy to ask better questions of technical teams. The tools
+    I use are ordinary and sufficient: MS Project, SharePoint, and the rest of the
+    Office suite, plus Tableau, Kanban, Playbook, and SQL when the work needs them.
+  </p>
+  <p>
+    I also mentor and write. The through-line is the same: how people interview,
+    how they think strategically, and how infrastructure programs actually get
+    delivered.
+  </p>
+  <p>
+    I have reviewed more than a thousand résumés, interviewed more than 200
+    candidates, and hired 100 people.
+  </p>
+  <p>{site.disclaimer}</p>
+  <p class="inline-links">
+    <a href={withBase("/mentoring")}>Read the writing</a>
+    {" · "}
+    <a href={withBase("/contact")}>Get in touch</a>
+  </p>
 </div>
