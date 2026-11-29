@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import { withBase } from "../../data/site";
+
+const title = "Basic Cloud Computing concepts";
+const description =
+  "A beginner's guide to cloud computing concepts, shared as a downloadable PDF.";
+const pdfPath = withBase("/files/Understanding-Cloud-Computing-A-Beginners-Guide.pdf");
+
+const article = {
+  "@type": "Article",
+  headline: title,
+  description,
+  author: { "@type": "Person", name: "Brian Silva", honorificSuffix: "PMP" },
+  mainEntityOfPage: "https://www.brian.eng.br/mentoring/cloud-computing",
+};
+---
+
+<Base
+  title="Cloud Computing"
+  description={description}
+  path="/mentoring/cloud-computing"
+  ogType="article"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Writing", path: "/mentoring" },
+    { name: "Cloud Computing", path: "/mentoring/cloud-computing" },
+  ]}
+  schema={article}
+>
+  <article class="prose-wrap essay">
+    <h1>Basic Cloud Computing concepts</h1>
+    <p>
+      Dive into the fundamental building blocks that drive modern digital transformation.
+      This comprehensive guide breaks down cloud computing's core concepts in clear, accessible terms.
+    </p>
+    <p>
+      <a href={pdfPath}>Download Understanding Cloud Computing: A Beginner's Guide (PDF)</a>
+    </p>
+    <p class="muted">
+      The original file on the live site was named
+      <code>2Understanding-Cloud-Computing-A-Beginners-Guide.pdf</code>
+      and was embedded from Google Drive. It is hosted here as a first-party file.
+    </p>
+  </article>
+</Base>

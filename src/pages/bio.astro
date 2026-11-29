@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import AboutContent from "../components/AboutContent.astro";
+
+const description =
+  "About Brian Silva, PMP, Senior Infrastructure Technical Program Manager at Amazon Web Services (2015-present).";
+---
+
+<Base
+  title="About"
+  description={description}
+  path="/bio"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "About", path: "/bio" },
+  ]}
+>
+  <AboutContent />
+</Base>

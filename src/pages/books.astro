@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { books } from "../data/books";
+
+const description =
+  "A curated list of books that have influenced Brian Silva's professional journey, with Amazon Associates links and a disclosure.";
+---
+
+<Base
+  title="Books"
+  description={description}
+  path="/books"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Books", path: "/books" },
+  ]}
+>
+  <div class="prose-wrap">
+    <h1>Books</h1>
+    <p>
+      Here, you'll find a curated list of my favorite reads that have significantly
+      influenced my mental model and professional journey. Each book on this list
+      offers valuable insights, practical advice, and inspiring stories that can
+      help you thrive in your personal and professional life. Whether you're looking
+      to enhance your leadership skills, deepen your technical knowledge, or find
+      motivation for your next big project, these recommendations are sure to provide
+      you with the guidance and inspiration you need. Dive in and discover the wisdom
+      these books have to offer!
+    </p>
+    <p>{site.associatesDisclosure}</p>
+    <ol class="book-list">
+      {
+        books.map((book) => (
+          <li>
+            <a href={book.href} rel="noopener noreferrer sponsored">
+              {book.title}
+            </a>
+            <p>{book.blurb}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Base>

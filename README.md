@@ -1,0 +1,59 @@
+# brian.eng.br (staging source)
+
+Personal site for Brian Silva, PMP. Built with [Astro](https://astro.build). This is the staging source for a planned move off Google Sites. **Do not change DNS until the staging preview is approved.**
+
+Canonical URLs on every page point at `https://www.brian.eng.br`. Existing paths are kept (`/`, `/bio`, `/mentoring`, `/mentoring/amazon-interview`, `/mentoring/thinking-strategically`, `/mentoring/cloud-computing`, `/books`, `/contact`). `/about` is an alias of `/bio`.
+
+## Local commands
+
+```bash
+npm install
+npm run dev
+SITE_NOINDEX=false BASE_PATH=/ npm run build   # production-flag build
+npm run preview
+npm run linkcheck
+```
+
+The build writes to `preview/` (not `dist/`).
+
+## Build flags
+
+| Variable | Staging (GitHub Pages project site) | Production (custom domain) |
+| --- | --- | --- |
+| `BASE_PATH` | `/<repo-name>` (workflow default) | `/` |
+| `SITE_NOINDEX` | `true` (workflow default) | `false` |
+| `PUBLIC_FORM_ENDPOINT` | optional | Formspree or Web3Forms URL |
+| `PUBLIC_FORM_ACCESS_KEY` | optional | Web3Forms access key (secret) |
+
+Set the production values as GitHub repository Variables (`BASE_PATH`, `SITE_NOINDEX`) when the custom domain is ready. Do **not** add a `CNAME` file until the DNS cutover is approved.
+
+## Pushing to GitHub (once an account exists)
+
+These steps assume a new empty repository, for example `brian-eng-br`, owned by Brian’s GitHub account. Use a secure form or the vault for any login or token — never paste credentials into chat.
+
+1. Create a free GitHub account if needed, then create a new repository (private is fine).
+2. In the repository: **Settings → Pages → Source: GitHub Actions**.
+3. On the machine that has the source (this project directory):
+
+   ```bash
+   cd site
+   git init
+   git add .
+   git status   # confirm .env is not included
+   git commit -m "Initial staging site for brian.eng.br"
+   git branch -M main
+   git remote add origin git@github.com:<user>/<repo>.git
+   git push -u origin main
+   ```
+
+4. Wait for the **Deploy GitHub Pages** workflow. The staging URL will be `https://<user>.github.io/<repo>/`.
+5. Optional, before going live: set repository variables `PUBLIC_FORM_ENDPOINT` and secret `PUBLIC_FORM_ACCESS_KEY`, then re-run the workflow.
+6. For the later custom-domain cutover only: set `BASE_PATH=/` and `SITE_NOINDEX=false`, then follow the DNS card (apex A/AAAA and `www` CNAME only — do not touch Zoho MX, SPF, DKIM, or nameservers). Still no `CNAME` file until that cutover is approved.
+
+## Content notes
+
+- Book covers are omitted (publisher copyright). Titles, blurbs, and Associates short links are kept; the Associates disclosure is on `/books`.
+- The Cloud Computing PDF is in `public/files/`.
+- The About photograph is the outdoor photo from the current site.
+- No CV is linked until Brian provides a PDF.
+- The contact form is not connected until form-service keys are set.

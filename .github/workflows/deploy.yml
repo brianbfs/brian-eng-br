@@ -1,0 +1,71 @@
+# Deploys this site to GitHub Pages.
+# Default: staging (project URL https://<user>.github.io/<repo>/) with noindex.
+# For the custom domain later, set repository Variables:
+#   BASE_PATH=/
+#   SITE_NOINDEX=false
+# Do not add a CNAME file until the DNS cutover is approved.
+
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Staging defaults
+        run: |
+          if [ -z "${BASE_PATH}" ]; then
+            echo "BASE_PATH=/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
+          fi
+          if [ -z "${SITE_NOINDEX}" ]; then
+            echo "SITE_NOINDEX=true" >> "$GITHUB_ENV"
+          fi
+        env:
+          BASE_PATH: ${{ vars.BASE_PATH }}
+          SITE_NOINDEX: ${{ vars.SITE_NOINDEX }}
+
+      - name: Build
+        run: npm run build
+        env:
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
+          PUBLIC_FORM_ACCESS_KEY: ${{ secrets.PUBLIC_FORM_ACCESS_KEY }}
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: preview
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

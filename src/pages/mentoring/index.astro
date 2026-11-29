@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import { withBase } from "../../data/site";
+import { mentoringIntro, writing } from "../../data/writing";
+
+const description =
+  "Writing and mentoring notes from Brian Silva, PMP, on Amazon interviews, strategic thinking, and cloud computing concepts.";
+---
+
+<Base
+  title="Writing"
+  description={description}
+  path="/mentoring"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Writing", path: "/mentoring" },
+  ]}
+>
+  <div class="prose-wrap">
+    <h1>Writing</h1>
+    <p>{mentoringIntro}</p>
+    <ul class="card-list">
+      {
+        writing.map((item) => (
+          <li class="card">
+            <h2>
+              <a href={withBase(item.href)}>{item.title}</a>
+            </h2>
+            <p class="muted">{item.blurb}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

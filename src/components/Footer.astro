@@ -1,0 +1,17 @@
+---
+import { site, withBase } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="fine">{site.disclaimer}</p>
+    <p>
+      <a href={site.linkedin} rel="me noopener noreferrer">LinkedIn</a>
+      {" · "}
+      <a href={withBase("/contact")}>Contact</a>
+    </p>
+    <p>Copyright © Brian Silva {year}. All rights reserved.</p>
+  </div>
+</footer>

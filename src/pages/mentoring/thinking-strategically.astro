@@ -1,0 +1,73 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const title = "Thinking Strategically";
+const description =
+  "Lessons from a decade at Amazon on strategic thinking, drawn from Harvard Business Review's Thinking Strategically.";
+
+const article = {
+  "@type": "Article",
+  headline: title,
+  description,
+  author: { "@type": "Person", name: "Brian Silva", honorificSuffix: "PMP" },
+  mainEntityOfPage: "https://www.brian.eng.br/mentoring/thinking-strategically",
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  path="/mentoring/thinking-strategically"
+  ogType="article"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Writing", path: "/mentoring" },
+    { name: "Thinking Strategically", path: "/mentoring/thinking-strategically" },
+  ]}
+  schema={article}
+>
+  <article class="prose-wrap essay">
+    <h1>Thinking Strategically</h1>
+    <p class="lede"><strong>Lessons from a Decade at Amazon</strong></p>
+
+    <p>
+      In my ten years at Amazon, I've learned that strategic thinking is not just a skill—it's an essential mindset. It's the difference between reacting to events and proactively shaping your future. One of the most transformative resources in developing this mindset has been the book "Thinking Strategically" by Harvard Business Review. This book has profoundly influenced how I approach challenges, make decisions, and lead teams. Allow me to share how strategic thinking has shaped my career and offer some insights that can help you harness its power in your own professional journey.
+    </p>
+
+    <h2>The Foundation of Strategic Thinking</h2>
+    <p>
+      Strategic thinking involves looking beyond immediate tasks to understand the broader context and long-term implications. Early in my career at Amazon, I was primarily focused on completing projects and meeting deadlines. While this approach was effective in the short term, it often led to missed opportunities and reactive problem-solving. "Thinking Strategically" taught me to adopt a broader perspective. One of the key lessons from the book is the importance of understanding the entire landscape before making decisions. This means considering not only the immediate factors but also the potential ripple effects on various stakeholders and future outcomes. By doing so, I began to see how individual projects fit into Amazon’s larger goals and how my contributions could drive long-term success. Bezos once said "Even when they don’t yet know it, customers want something better, and your desire to delight customers will drive you to invent on their behalf." -This is customer obession in "Amazon language" but its core relies on strategic thinking.
+    </p>
+
+    <h2>Learning from Game Theory</h2>
+    <p>
+      A significant portion of "Thinking Strategically" is dedicated to game theory, which is the study of strategic interactions where the outcome for each participant depends on the actions of others. This concept resonated deeply with me, as Amazon’s dynamic environment often requires anticipating customers' needs. One particular project stands out in my memory. We were launching a new infrastructure product, and the uncertainties over customer requirements were fierce. Instead of solely focusing on our status quo, I used principles from game theory to anticipate our customers' potential future requirements. This involved analyzing their strengths, opportunities, and likely strategies. By thinking several steps ahead, we were able to position our product uniquely and effectively, gaining a competitive edge to deliver on time a solid infrastructure, with the best quality.
+    </p>
+
+    <h2>Embracing Uncertainty and Risk</h2>
+    <p>
+      Strategic thinking also involves embracing uncertainty and risk. In a fast-paced company like Amazon, uncertainty is a constant. "Thinking Strategically" emphasizes the importance of not just mitigating risks but leveraging them as opportunities for growth and innovation. One of the pivotal moments in my career was when I led a project that involved significant uncertainty. We were exploring a new business, and there were many unknowns. Instead of playing it safe, I applied the book’s principles to evaluate the risks and potential rewards comprehensively. This strategic approach allowed us to take calculated risks that ultimately paid off, establishing Amazon’s presence in a new and strategic market.
+    </p>
+
+    <h2>The Power of Collaboration and Influence</h2>
+    <p>
+      Another crucial aspect of strategic thinking is the ability to influence and collaborate effectively. Amazon’s culture is built on cross-functional collaboration, and strategic thinking often means aligning diverse teams toward a common goal.
+    </p>
+
+    <h2>Continuous Learning and Adaptation</h2>
+    <p>
+      Strategic thinking is not a one-time effort but a continuous process of learning and adaptation. The business landscape is ever-evolving, and staying ahead requires constant vigilance and flexibility. "Thinking Strategically" reinforced the importance of continuous learning. I adopted a practice of regularly reviewing and reflecting on past decisions to understand what worked, what didn’t, and why. This habit of self-assessment has been invaluable in refining my strategic thinking skills over time. It’s about being open to new ideas, adapting to changing circumstances, and always striving for improvement.
+    </p>
+
+    <h2>Wrapping up</h2>
+    <p>
+      My journey at Amazon has been profoundly shaped by the principles of strategic thinking, many of which I gleaned from "Thinking Strategically" by Harvard Business Review. This mindset has enabled me to navigate complex challenges, make informed decisions, and drive meaningful results. Whether you're leading a team, managing a project, or plotting your career path, strategic thinking is an indispensable tool.
+    </p>
+    <p>
+      I encourage you to delve into "Thinking Strategically" and embrace its lessons. By broadening your perspective, anticipating future scenarios, embracing uncertainty, fostering collaboration, and committing to continuous learning, you can transform your approach to challenges and achieve greater success in your professional endeavors.
+    </p>
+    <p>
+      Strategic thinking is not just about what you do; it's about how you think. And in the fast-paced, ever-changing world of business, it’s the key to not just surviving but thriving.
+    </p>
+  </article>
+</Base>

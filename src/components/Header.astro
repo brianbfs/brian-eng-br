@@ -1,0 +1,44 @@
+---
+import { site, nav, withBase } from "../data/site";
+
+function currentPath(): string {
+  const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+  let path = Astro.url.pathname;
+  if (base && (path === base || path.startsWith(`${base}/`))) {
+    path = path.slice(base.length) || "/";
+  }
+  return path.replace(/\/$/, "") || "/";
+}
+
+const current = currentPath();
+
+function isCurrent(href: string): boolean {
+  const path = href.replace(/\/$/, "") || "/";
+  if (path === "/") return current === "/";
+  if (path === "/about") return current === "/about" || current === "/bio";
+  if (path === "/mentoring") return current === "/mentoring" || current.startsWith("/mentoring/");
+  return current === path;
+}
+---
+
+<header class="site-header">
+  <div class="bar">
+    <a class="wordmark" href={withBase("/")}>{site.name}</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={withBase(item.href)}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

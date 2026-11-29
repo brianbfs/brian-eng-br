@@ -1,0 +1,45 @@
+---
+/**
+ * TODO: After Brian creates a free Web3Forms or Formspree account,
+ * set PUBLIC_FORM_ENDPOINT (and PUBLIC_FORM_ACCESS_KEY for Web3Forms)
+ * at build time. Until then the form is visible but not submitted to a service.
+ */
+const endpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined)?.trim() || "";
+const accessKey = (import.meta.env.PUBLIC_FORM_ACCESS_KEY as string | undefined)?.trim() || "";
+const configured = Boolean(endpoint);
+---
+
+{!configured && (
+  <p class="form-note" role="status">
+    This staging preview does not send messages yet. The form will be connected
+    to a free form service (Web3Forms or Formspree) before the site goes live.
+    Configuration keys are documented in the project file env.example.
+  </p>
+)}
+
+<form
+  class="contact-form"
+  method="post"
+  action={configured ? endpoint : undefined}
+  data-configured={configured ? "true" : "false"}
+>
+  {configured && accessKey && <input type="hidden" name="access_key" value={accessKey} />}
+  {configured && <input type="hidden" name="subject" value="Message from brian.eng.br" />}
+  <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none" />
+
+  <label>
+    <span>Name <span class="req" aria-hidden="true">*</span></span>
+    <input type="text" name="name" autocomplete="name" required />
+  </label>
+  <label>
+    <span>Email <span class="req" aria-hidden="true">*</span></span>
+    <input type="email" name="email" autocomplete="email" required />
+  </label>
+  <label>
+    <span>Comments</span>
+    <textarea name="comments" rows="6"></textarea>
+  </label>
+  <button class="btn btn-primary" type="submit" disabled={!configured}>
+    {configured ? "Submit" : "Submit (not connected yet)"}
+  </button>
+</form>

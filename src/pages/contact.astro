@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import ContactForm from "../components/ContactForm.astro";
+
+const intro =
+  "I am open to sharing my career knowledge through presentations, podcasts, or any other equivalent media opportunities. For inquiries regarding interviews or collaboration, please contact my office.";
+
+const description =
+  "Contact Brian Silva, PMP, about presentations, podcasts, interviews, or collaboration.";
+---
+
+<Base
+  title="Contact"
+  description={description}
+  path="/contact"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]}
+>
+  <div class="prose-wrap">
+    <h1>Contact</h1>
+    <p>{intro}</p>
+    <h2>Contact information</h2>
+    <ContactForm />
+  </div>
+</Base>

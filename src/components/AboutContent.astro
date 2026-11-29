@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import { site, aboutParagraphs } from "../data/site";
+import aboutPhoto from "../assets/about.jpg";
+---
+
+<div class="prose-wrap">
+  <h1>About</h1>
+  <p class="lede muted">
+    {site.name}<br />
+    {site.jobTitle}<br />
+    {site.employer} ({site.tenure})
+  </p>
+  <figure class="photo-frame">
+    <Image
+      src={aboutPhoto}
+      alt="Photograph of Brian Silva outdoors, wearing sunglasses"
+      widths={[480, 720, 960, 1280]}
+      sizes="(max-width: 720px) 100vw, 36rem"
+      quality={80}
+    />
+  </figure>
+  <h2>About Me</h2>
+  {aboutParagraphs.map((p) => <p>{p}</p>)}
+</div>

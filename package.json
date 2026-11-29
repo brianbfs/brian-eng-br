@@ -1,0 +1,22 @@
+{
+  "name": "brian-eng-br",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:production": "SITE_NOINDEX=false BASE_PATH=/ astro build",
+    "build:staging": "SITE_NOINDEX=true astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "linkcheck": "node scripts/linkcheck.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "sharp": "^0.35.6"
+  },
+  "description": "Personal site for Brian Silva, PMP (staging source)."
+}
