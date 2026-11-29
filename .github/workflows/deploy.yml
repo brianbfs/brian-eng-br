@@ -4,12 +4,18 @@
 #   BASE_PATH=/
 #   SITE_NOINDEX=false
 # Do not add a CNAME file until the DNS cutover is approved.
+#
+# A daily schedule rebuilds so dated blog posts go live automatically once
+# their America/New_York calendar date arrives (see README).
 
 name: Deploy GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    # 11:00 UTC ≈ 06:00 America/New_York during EST, 07:00 during EDT.
+    - cron: "0 11 * * *"
   workflow_dispatch:
 
 permissions:
@@ -44,13 +50,23 @@ jobs:
         run: |
           if [ -z "${BASE_PATH}" ]; then
             echo "BASE_PATH=/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
+            BASE_PATH="/${GITHUB_REPOSITORY#*/}"
           fi
           if [ -z "${SITE_NOINDEX}" ]; then
             echo "SITE_NOINDEX=true" >> "$GITHUB_ENV"
+            SITE_NOINDEX=true
+          fi
+          if [ -z "${SHOW_FUTURE_POSTS}" ]; then
+            if [ "${SITE_NOINDEX}" = "true" ]; then
+              echo "SHOW_FUTURE_POSTS=true" >> "$GITHUB_ENV"
+            else
+              echo "SHOW_FUTURE_POSTS=false" >> "$GITHUB_ENV"
+            fi
           fi
         env:
           BASE_PATH: ${{ vars.BASE_PATH }}
           SITE_NOINDEX: ${{ vars.SITE_NOINDEX }}
+          SHOW_FUTURE_POSTS: ${{ vars.SHOW_FUTURE_POSTS }}
 
       - name: Build
         run: npm run build

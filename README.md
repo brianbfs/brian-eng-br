@@ -24,6 +24,12 @@ The build writes to `preview/` (not `dist/`).
 | `SITE_NOINDEX` | `true` (workflow default) | `false` |
 | `PUBLIC_FORM_ENDPOINT` | optional | Formspree or Web3Forms URL |
 | `PUBLIC_FORM_ACCESS_KEY` | optional | Web3Forms access key (secret) |
+| `SHOW_FUTURE_POSTS` | unset (defaults to true because `SITE_NOINDEX=true`) | unset (defaults to false) |
+
+`SHOW_FUTURE_POSTS=true` shows posts whose frontmatter date is still in the future, so they can be previewed on staging. `false` hides them from the writing index, RSS, sitemap, and post routes. If the variable is unset, it follows `SITE_NOINDEX` (true on staging, false in production). A post becomes public on a production build once the calendar date in America/New_York is on or after its `date`.
+
+The **Deploy GitHub Pages** workflow also runs on a daily cron (`0 11 * * *`, 11:00 UTC — 06:00 America/New_York during Eastern Standard Time, 07:00 during daylight time) so scheduled posts appear without a manual push. GitHub disables scheduled workflows on public repositories after 60 days of repository inactivity; a push or a manual **Run workflow** starts them again.
+
 
 Set the production values as GitHub repository Variables (`BASE_PATH`, `SITE_NOINDEX`) when the custom domain is ready. Do **not** add a `CNAME` file until the DNS cutover is approved.
 
@@ -56,4 +62,4 @@ These steps assume a new empty repository, for example `brian-eng-br`, owned by 
 - The Cloud Computing PDF is in `public/files/`.
 - The About photograph is the outdoor photo from the current site.
 - No CV is linked until Brian provides a PDF.
-- The contact form is not connected until form-service keys are set.
+- The contact page uses a mailto link to `contato@brian.eng.br`. The form component is kept in the repo but unused until form-service keys are set.

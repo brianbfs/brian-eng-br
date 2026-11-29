@@ -2,9 +2,8 @@
  * Book list from the approved books draft. Affiliate short links are unchanged
  * from https://www.brian.eng.br/books (audited 29 Nov 2026).
  *
- * "How to read any body" keeps the live heading until Brian confirms the
- * proposed display title "How to Read Anyone" (the Associates link goes to a
- * "Body Language / How to Read" edition). See /workspace/site-revamp/HELD-ITEMS.md.
+ * The heading "How to read any body" is kept exactly as on the original site
+ * (Brian confirmed this wording; do not change it to "How to Read Anyone").
  */
 export type Book = {
   title: string;

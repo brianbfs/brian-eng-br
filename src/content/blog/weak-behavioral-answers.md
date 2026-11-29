@@ -1,7 +1,7 @@
 ---
-# date is a proposed calendar slot from the approved draft, not a separately confirmed publish date
+# confirmed publish date (America/New_York calendar date)
 title: "What weak behavioral answers have in common"
-date: 2026-12-15
+date: 2026-12-04
 description: "The usual problems in behavioral interviews are repetition, vague 'we,' and missing results — and they are fixable before you walk in."
 ---
 

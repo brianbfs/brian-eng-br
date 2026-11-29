@@ -1,7 +1,7 @@
 ---
-# date is a proposed calendar slot from the approved draft, not a separately confirmed publish date
+# confirmed publish date (America/New_York calendar date)
 title: "What program leadership actually means on a data center project"
-date: 2027-01-19
+date: 2027-01-08
 description: "Program leadership on a data center build is the work of integrating design, trades, testing, and decisions so the site can operate — not status reporting."
 ---
 
