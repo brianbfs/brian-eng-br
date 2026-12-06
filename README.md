@@ -2,7 +2,7 @@
 
 Personal site for Brian Silva, PMP. Built with [Astro](https://astro.build). This is the staging source for a planned move off Google Sites. **Do not change DNS until the staging preview is approved.**
 
-Canonical URLs on every page point at `https://www.brian.eng.br`. Existing paths are kept (`/`, `/bio`, `/mentoring`, `/mentoring/amazon-interview`, `/mentoring/thinking-strategically`, `/mentoring/cloud-computing`, `/books`, `/contact`). `/about` is an alias of `/bio`.
+Canonical URLs on every page point at `https://www.brian.eng.br`. Page URLs end in a trailing slash (`trailingSlash: "always"`; GitHub Pages 301s the no-slash form). Existing paths are kept (`/`, `/bio`, `/mentoring`, `/mentoring/amazon-interview`, `/mentoring/thinking-strategically`, `/mentoring/cloud-computing`, `/books`, `/contact`). `/bio` is a noindex alias whose canonical is `/about/`.
 
 ## Local commands
 

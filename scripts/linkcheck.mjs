@@ -3,8 +3,9 @@
  * Checks internal links in the built preview/ directory.
  * Usage: node scripts/linkcheck.mjs [preview-dir]
  *
- * Relative links are resolved the way browsers do for trailingSlash: "never"
- * (the page URL has no trailing slash, so the last path segment is a file).
+ * The site uses trailingSlash: "always", so page URLs end in "/" and relative
+ * links resolve from that directory. Also checks that every canonical URL and
+ * every sitemap <loc> for a page ends in "/" (files such as /rss.xml excepted).
  */
 import { readdir, readFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -34,7 +35,7 @@ const checked = new Set();
 function pageUrlPath(fromFile) {
   const rel = path.relative(root, fromFile).split(path.sep).join("/");
   if (rel === "index.html") return "/";
-  if (rel.endsWith("/index.html")) return `/${rel.slice(0, -"/index.html".length)}`;
+  if (rel.endsWith("/index.html")) return `/${rel.slice(0, -"index.html".length)}`;
   if (rel.endsWith(".html")) return `/${rel.slice(0, -".html".length)}`;
   return `/${rel}`;
 }
@@ -79,6 +80,26 @@ for (const file of files) {
     checked.add(key);
     if (!existsAsPage(target)) {
       console.error("BROKEN", path.relative(root, file), "->", href);
+      errors += 1;
+    }
+  }
+}
+
+const isFile = (u) => /\.[A-Za-z0-9]+$/.test(new URL(u).pathname.split("/").pop() || "");
+for (const file of files) {
+  const html = await readFile(file, "utf8");
+  const m = html.match(/<link rel="canonical" href="([^"]+)"/);
+  if (m && !isFile(m[1]) && !m[1].endsWith("/")) {
+    console.error("CANONICAL without trailing slash", path.relative(root, file), "->", m[1]);
+    errors += 1;
+  }
+}
+const sitemapFile = path.join(root, "sitemap.xml");
+if (existsSync(sitemapFile)) {
+  const xml = await readFile(sitemapFile, "utf8");
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    if (!isFile(m[1]) && !m[1].endsWith("/")) {
+      console.error("SITEMAP loc without trailing slash ->", m[1]);
       errors += 1;
     }
   }

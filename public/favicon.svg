@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Brian Silva">
-  <rect width="64" height="64" rx="8" fill="#0F172A"/>
-  <rect x="0" y="0" width="6" height="64" fill="#980000"/>
-  <text x="36" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#F7F4EF">BS</text>
+  <rect width="64" height="64" rx="8" fill="#0C4F4F"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#F7F7F4">BS</text>
 </svg>

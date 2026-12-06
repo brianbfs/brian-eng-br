@@ -7,7 +7,7 @@ description: "A simple weekly loop for strategic thinking on complex programs, w
 
 Strategic thinking fails when it is reserved for offsites. On a live program, the useful version is smaller and more frequent: a pause to look past the immediate task before you commit the week.
 
-Harvard Business Review’s *Thinking Strategically* is still the book I point people to. I wrote a longer note on it [here](./thinking-strategically). This piece is about the habit, not the theory. Opinions are my own and do not represent my employer. I am not describing an internal process or a specific project.
+Harvard Business Review’s *Thinking Strategically* is still the book I point people to. I wrote a longer note on it [here](/mentoring/thinking-strategically/). This piece is about the habit, not the theory. Opinions are my own and do not represent my employer. I am not describing an internal process or a specific project.
 
 ## A weekly loop
 
@@ -29,4 +29,4 @@ Suppose a program can hold a date only by narrowing a later test window, or keep
 
 Drop the idea that strategy is a personality trait. It is closer to hygiene: regular, slightly inconvenient, and obvious in the people who skip it. Drop also the urge to retell a heroic project. If you cannot explain the choice without naming a site, a customer, or an unreleased product, you are in the wrong story. Tell the tradeoff instead.
 
-If you want to discuss this kind of work, [get in touch](../contact).
+If you want to discuss this kind of work, [get in touch](/contact/).

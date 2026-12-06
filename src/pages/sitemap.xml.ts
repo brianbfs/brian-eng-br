@@ -7,7 +7,6 @@ export const prerender = true;
 const staticPaths = [
   "/",
   "/about",
-  "/bio",
   "/mentoring",
   "/mentoring/amazon-interview",
   "/mentoring/thinking-strategically",
@@ -18,9 +17,12 @@ const staticPaths = [
 
 export const GET: APIRoute = async () => {
   const posts = await getBlogPosts();
-  const staticUrls = staticPaths.map(
-    (path) => `  <url>\n    <loc>${escapeXml(canonicalUrl(path))}</loc>\n  </url>`,
-  );
+  // Home and the writing index change whenever a post goes live, so their lastmod is the newest post date.
+  const newest = posts.length ? toIsoDate(posts[0].data.date) : undefined;
+  const staticUrls = staticPaths.map((path) => {
+    const lastmod = newest && (path === "/" || path === "/mentoring") ? `\n    <lastmod>${newest}</lastmod>` : "";
+    return `  <url>\n    <loc>${escapeXml(canonicalUrl(path))}</loc>${lastmod}\n  </url>`;
+  });
   const postUrls = posts.map((post) => {
     const loc = escapeXml(canonicalUrl(postPath(post)));
     const lastmod = toIsoDate(post.data.date);

@@ -2,9 +2,16 @@
 import Base from "../layouts/Base.astro";
 import { site, withBase } from "../data/site";
 import { writing } from "../data/writing";
+import { getBlogPosts, postPath } from "../data/blog";
+
+const posts = await getBlogPosts();
+const latestWriting = [
+  ...posts.map((post) => ({ href: postPath(post), title: post.data.title, blurb: post.data.description })),
+  ...writing,
+];
 
 const description =
-  "Brian Silva, PMP, is a Senior Infrastructure Technical Program Manager at Amazon Web Services (2015–present). He writes about interviews, strategic thinking, and data center program delivery.";
+  "Brian Silva, PMP, is a Senior Infrastructure Technical Program Manager at Amazon Web Services. He writes on interviews, strategy, and data center delivery.";
 ---
 
 <Base
@@ -49,7 +56,7 @@ const description =
       <h2 id="writing-heading">Writing</h2>
       <ul class="card-list">
         {
-          writing.map((item) => (
+          latestWriting.map((item) => (
             <li class="card">
               <h3>
                 <a href={withBase(item.href)}>{item.title}</a>

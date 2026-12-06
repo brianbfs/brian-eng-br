@@ -1,5 +1,5 @@
 ---
-import { canonicalUrl, noindex, ogImageUrl, site, withBase } from "../data/site";
+import { CANONICAL_ORIGIN, canonicalUrl, noindex, ogImageAlt, ogImageUrl, site, withBase } from "../data/site";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
@@ -14,6 +14,12 @@ interface Props {
   ogType?: "website" | "article";
   breadcrumbs?: Breadcrumb[];
   schema?: SchemaExtra;
+  /** Keep this page out of the index (for example /bio, an alias of /about/). */
+  noindexPage?: boolean;
+  /** Canonical path when it differs from the page path. */
+  canonicalPath?: string;
+  /** Omit the canonical link (for example the 404 page). */
+  omitCanonical?: boolean;
 }
 
 const {
@@ -23,16 +29,27 @@ const {
   ogType = "website",
   breadcrumbs = [],
   schema,
+  noindexPage = false,
+  canonicalPath,
+  omitCanonical = false,
 } = Astro.props;
 
-const canonical = canonicalUrl(path);
+const canonical = canonicalUrl(canonicalPath ?? path);
 const ogImage = ogImageUrl();
-const robots = noindex() ? "noindex, nofollow" : "index, follow";
+const robots = noindex()
+  ? "noindex, nofollow"
+  : noindexPage
+    ? "noindex, follow"
+    : "index, follow";
 const pageTitle = path === "/" ? title : `${title} · ${site.name}`;
+
+const personId = `${CANONICAL_ORIGIN}/#person`;
 
 const person = {
   "@type": "Person",
-  name: "Brian Silva",
+  "@id": personId,
+  name: site.fullName,
+  alternateName: ["Brian Silva", "Brian Silva, PMP"],
   honorificSuffix: "PMP",
   jobTitle: site.jobTitle,
   worksFor: {
@@ -40,6 +57,16 @@ const person = {
     name: site.employer,
   },
   url: canonicalUrl("/"),
+  image: ogImage,
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: "Project Management Professional (PMP)",
+    credentialCategory: "certification",
+    recognizedBy: {
+      "@type": "Organization",
+      name: "Project Management Institute",
+    },
+  },
   sameAs: [site.linkedin],
 };
 
@@ -62,7 +89,20 @@ const breadcrumbList =
       }
     : undefined;
 
-const graph = [person, webSite, breadcrumbList, schema]
+const articleTypes = new Set(["Article", "BlogPosting"]);
+const extras = [schema].flat().filter(Boolean).map((node) => {
+  const n = node as Record<string, unknown>;
+  if (!articleTypes.has(String(n["@type"]))) return n;
+  return {
+    ...n,
+    url: canonical,
+    image: ogImage,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    author: { "@id": personId },
+  };
+});
+
+const graph = [person, webSite, breadcrumbList, extras]
   .flat()
   .filter(Boolean);
 
@@ -82,8 +122,10 @@ const jsonLd = {
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
-    <link rel="canonical" href={canonical} />
+    {!omitCanonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={withBase("/favicon.ico")} sizes="32x32" />
     <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
@@ -93,12 +135,14 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content="en_US" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="sitemap" href={withBase("/sitemap.xml")} />
     <link rel="alternate" type="application/rss+xml" title="Writing · Brian Silva, PMP" href={withBase("/rss.xml")} />

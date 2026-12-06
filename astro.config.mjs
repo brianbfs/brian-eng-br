@@ -10,7 +10,7 @@ export default defineConfig({
   site: 'https://www.brian.eng.br',
   base,
   outDir: 'preview',
-  trailingSlash: 'never',
+  trailingSlash: 'always',
   compressHTML: true,
   build: {
     format: 'directory',

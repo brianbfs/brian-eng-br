@@ -21,10 +21,10 @@ This is my observation as someone who has interviewed a lot of people. It is not
 
 Write down more stories than you think you need. For each one, one paragraph is enough: context, your task, the actions that were yours, the result. Then practice out loud. Record yourself once. The awkward pauses you hear in the recording are the same ones the interviewer hears.
 
-STAR (Situation, Task, Action, Result) is a useful check, not a script. If the Action and the Result are not obvious, the story is not done. I wrote more about this, in the context of a structured interview, in [The Amazon Interview](./amazon-interview).
+STAR (Situation, Task, Action, Result) is a useful check, not a script. If the Action and the Result are not obvious, the story is not done. I wrote more about this, in the context of a structured interview, in [The Amazon Interview](/mentoring/amazon-interview/).
 
 ## What I am not saying
 
 I am not saying you should perform or inflate. I am saying the interviewer can only work with what you say. Give them distinct examples, a clear personal action, and a result they can follow. That is enough to make the conversation about the work.
 
-If you want to talk about interview prep or mentoring, you can [contact me](../contact).
+If you want to talk about interview prep or mentoring, you can [contact me](/contact/).

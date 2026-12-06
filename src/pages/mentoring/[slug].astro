@@ -1,7 +1,6 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { canonicalUrl } from "../../data/site";
 import {
   formatPostDate,
   getBlogPosts,
@@ -34,8 +33,6 @@ const article = {
   headline: post.data.title,
   description: post.data.description,
   datePublished: iso,
-  author: { "@type": "Person", name: "Brian Silva", honorificSuffix: "PMP" },
-  mainEntityOfPage: canonicalUrl(path),
 };
 ---
 

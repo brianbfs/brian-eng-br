@@ -5,7 +5,7 @@ import { withBase } from "../data/site";
 const description = "The requested page was not found on Brian Silva's site.";
 ---
 
-<Base title="Page not found" description={description} path="/404">
+<Base title="Page not found" description={description} path="/404" noindexPage={true} omitCanonical={true}>
   <div class="prose-wrap">
     <h1>Page not found</h1>
     <p>
