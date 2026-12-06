@@ -1,15 +1,21 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TopicLinks from "../../components/TopicLinks.astro";
+import RelatedWriting from "../../components/RelatedWriting.astro";
+import { topics as topicData } from "../../data/topics";
 import { withBase } from "../../data/site";
 
 const title = "Thinking Strategically";
 const description =
   "Lessons on strategic thinking as a working habit, drawn from Harvard Business Review’s Thinking Strategically and from practice on complex programs.";
 
+const topicList = ["strategy"] as const;
+
 const article = {
   "@type": "Article",
   headline: title,
   description,
+  articleSection: topicData[topicList[0]].title,
 };
 ---
 
@@ -27,6 +33,7 @@ const article = {
 >
   <article class="prose-wrap essay">
     <h1>Thinking Strategically</h1>
+    <TopicLinks topics={[...topicList]} />
     <p class="lede"><strong>A working habit, not a slogan</strong></p>
 
     <p>
@@ -108,5 +115,6 @@ const article = {
       Strategic thinking is not only what you do. It is how you think when the path
       is not obvious.
     </p>
+    <RelatedWriting topics={[...topicList]} currentHref="/mentoring/thinking-strategically" />
   </article>
 </Base>

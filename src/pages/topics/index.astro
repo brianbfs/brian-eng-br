@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import { withBase } from "../../data/site";
+import { getLiveTopicSlugs, getTopicItems, topicPath } from "../../data/blog";
+import { topics } from "../../data/topics";
+
+const live = await getLiveTopicSlugs();
+const entries = await Promise.all(
+  live.map(async (slug) => ({ topic: topics[slug], count: (await getTopicItems(slug)).length })),
+);
+
+const description =
+  "Browse Brian Silva’s writing by topic: AI infrastructure and data center delivery, program leadership, strategy, and interviews and careers in infrastructure.";
+---
+
+<Base
+  title="Writing by topic"
+  description={description}
+  path="/topics"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Topics", path: "/topics" },
+  ]}
+>
+  <div class="prose-wrap">
+    <h1>Writing by topic</h1>
+    <p>
+      The main thread is AI infrastructure and data center delivery. The rest covers
+      program leadership, strategy, and interviews and careers.
+    </p>
+    <ul class="card-list">
+      {
+        entries.map(({ topic, count }) => (
+          <li class="card">
+            <h2>
+              <a href={withBase(topicPath(topic.slug))}>{topic.title}</a>
+            </h2>
+            <p class="muted">{topic.description}</p>
+            <p class="muted post-meta">{count} {count === 1 ? "piece" : "pieces"}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="muted">
+      <a href={withBase("/mentoring")}>All writing</a>
+    </p>
+  </div>
+</Base>

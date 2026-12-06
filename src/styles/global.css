@@ -420,3 +420,12 @@ article.essay h2 { font-size: 1.25rem; }
 
 .mailto-block { margin: 1.5rem 0 0.75rem; }
 .mailto-block .btn { font-size: 1rem; }
+
+.topic-links { margin: -0.6rem 0 1.35rem; font-size: 0.95rem; }
+.related-writing { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.related-writing h2 { font-size: 1.1rem; margin: 0 0 0.6rem; }
+.related-writing ul { margin: 0 0 0.75rem; padding-left: 1.2rem; }
+.related-writing li { margin: 0 0 0.35rem; }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.topic-chips a { display: inline-block; border: 1px solid var(--chip-border); background: var(--chip-bg); border-radius: 999px; padding: 0.2rem 0.8rem; font-size: 0.95rem; text-decoration: none; }
+.topic-chips a:hover { border-color: var(--accent); }

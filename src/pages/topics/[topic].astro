@@ -1,0 +1,79 @@
+---
+import Base from "../../layouts/Base.astro";
+import { canonicalUrl, withBase } from "../../data/site";
+import { formatPostDate, getLiveTopicSlugs, getTopicItems, toIsoDate, topicPath } from "../../data/blog";
+import { topics, type TopicSlug } from "../../data/topics";
+
+export async function getStaticPaths() {
+  const live = await getLiveTopicSlugs();
+  return live.map((slug) => ({ params: { topic: slug }, props: { slug } }));
+}
+
+interface Props {
+  slug: TopicSlug;
+}
+
+const { slug } = Astro.props;
+const topic = topics[slug];
+const items = await getTopicItems(slug);
+const path = topicPath(slug);
+
+const collection = {
+  "@type": "CollectionPage",
+  name: topic.metaTitle,
+  description: topic.description,
+  url: canonicalUrl(path),
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.title,
+      url: canonicalUrl(item.href),
+    })),
+  },
+};
+---
+
+<Base
+  title={topic.metaTitle}
+  description={topic.description}
+  path={path}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Topics", path: "/topics" },
+    { name: topic.title, path },
+  ]}
+  schema={collection}
+>
+  <div class="prose-wrap">
+    <h1>{topic.h1}</h1>
+    {topic.intro.map((p) => <p>{p}</p>)}
+
+    <ul class="card-list">
+      {
+        items.map((item) => (
+          <li class="card">
+            <h2>
+              <a href={withBase(item.href)}>{item.title}</a>
+            </h2>
+            {item.date && (
+              <p class="muted post-meta">
+                <time datetime={toIsoDate(item.date)}>{formatPostDate(item.date)}</time>
+              </p>
+            )}
+            <p class="muted">{item.blurb}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="muted">
+      <a href={withBase("/topics")}>All topics</a>
+      {" · "}
+      <a href={withBase("/mentoring")}>All writing</a>
+      {" · "}
+      <a href={withBase("/rss.xml")}>RSS feed</a>
+    </p>
+  </div>
+</Base>

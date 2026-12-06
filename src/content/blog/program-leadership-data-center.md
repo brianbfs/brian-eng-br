@@ -2,6 +2,7 @@
 # confirmed publish date (America/New_York calendar date)
 title: "What program leadership actually means on a data center project"
 date: 2027-01-08
+topics: ["program-leadership", "ai-infrastructure"]
 description: "Program leadership on a data center build is the work of integrating design, trades, testing, and decisions so the site can operate — not status reporting."
 ---
 

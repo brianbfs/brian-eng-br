@@ -1,14 +1,20 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TopicLinks from "../../components/TopicLinks.astro";
+import RelatedWriting from "../../components/RelatedWriting.astro";
+import { topics as topicData } from "../../data/topics";
 
 const title = "The Amazon Interview";
 const description =
   "A personal take on behavioral interviews: distinct examples, clear personal actions, Leadership Principles as a public framework, and a tight STAR structure.";
 
+const topicList = ["interviews-careers"] as const;
+
 const article = {
   "@type": "Article",
   headline: "The Amazon Interview: Stand Out with Unique Contributions and Leadership Principles",
   description,
+  articleSection: topicData[topicList[0]].title,
 };
 ---
 
@@ -26,6 +32,7 @@ const article = {
 >
   <article class="prose-wrap essay">
     <h1>The Amazon Interview</h1>
+    <TopicLinks topics={[...topicList]} />
     <p class="lede"><strong>Stand out with unique contributions and Leadership Principles</strong></p>
 
     <p>
@@ -106,5 +113,6 @@ const article = {
       Amazon also publishes interview-prep material on <a href="https://www.amazon.jobs/" rel="noopener noreferrer">amazon.jobs</a>. Use those materials to your advantage. Practice out loud. Record yourself. Then review whether the STAR structure is actually crisp, or only in your notes. Pick the anecdotes that show distinct contributions, and stop rehearsing the rest.
     </p>
     <p>Do that, and the interview can be about the work — which is the point.</p>
+    <RelatedWriting topics={[...topicList]} currentHref="/mentoring/amazon-interview" />
   </article>
 </Base>

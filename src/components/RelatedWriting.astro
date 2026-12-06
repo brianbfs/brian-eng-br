@@ -1,0 +1,46 @@
+---
+import { withBase } from "../data/site";
+import { getLiveTopicSlugs, getTopicItems, topicPath } from "../data/blog";
+import { topics, type TopicSlug } from "../data/topics";
+
+interface Props {
+  topics: TopicSlug[];
+  /** Path of the current page, for example /mentoring/cloud-computing */
+  currentHref: string;
+}
+
+const { currentHref } = Astro.props;
+const norm = (h: string) => h.replace(/\/$/, "");
+const live = new Set(await getLiveTopicSlugs());
+
+let topic: TopicSlug | undefined;
+let related: Awaited<ReturnType<typeof getTopicItems>> = [];
+for (const slug of Astro.props.topics) {
+  const items = (await getTopicItems(slug)).filter((item) => norm(item.href) !== norm(currentHref));
+  if (items.length > 0) {
+    topic = slug;
+    related = items.slice(0, 3);
+    break;
+  }
+}
+---
+
+{
+  topic && (
+    <aside class="related-writing" aria-labelledby="related-heading">
+      <h2 id="related-heading">More on {topics[topic].title}</h2>
+      <ul>
+        {related.map((item) => (
+          <li>
+            <a href={withBase(item.href)}>{item.title}</a>
+          </li>
+        ))}
+      </ul>
+      {live.has(topic) && (
+        <p>
+          <a href={withBase(topicPath(topic))}>All {topics[topic].title} writing</a>
+        </p>
+      )}
+    </aside>
+  )
+}

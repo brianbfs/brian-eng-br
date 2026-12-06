@@ -63,3 +63,8 @@ These steps assume a new empty repository, for example `brian-eng-br`, owned by 
 - The About photograph is the outdoor photo from the current site.
 - No CV is linked until Brian provides a PDF.
 - The contact page uses a mailto link to `contato@brian.eng.br`. The form component is kept in the repo but unused until form-service keys are set.
+
+
+## Topics
+
+Posts set `topics: ["ai-infrastructure"]` (any of the slugs in `src/data/topics.ts`) in frontmatter; evergreen essays set `topics` in `src/data/writing.ts`. A topic page at `/topics/<slug>/` is built automatically once the topic has two or more live items (no thin pages), is added to the sitemap, and is linked from post pages and the Writing index. `/topics/ai-infrastructure/` is also in the main menu (`nav` in `src/data/site.ts`). Post pages show a topic link and up to three related items from the same topic.

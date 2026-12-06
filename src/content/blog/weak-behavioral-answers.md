@@ -2,6 +2,7 @@
 # confirmed publish date (America/New_York calendar date)
 title: "What weak behavioral answers have in common"
 date: 2026-12-04
+topics: ["interviews-careers"]
 description: "The usual problems in behavioral interviews are repetition, vague 'we,' and missing results — and they are fixable before you walk in."
 ---
 

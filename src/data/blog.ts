@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { noindex } from "./site";
-import { reservedEssaySlugs } from "./writing";
+import { reservedEssaySlugs, writing } from "./writing";
+import { MIN_TOPIC_ITEMS, topicSlugs, type TopicSlug } from "./topics";
 
 export type BlogPost = CollectionEntry<"blog">;
 
@@ -75,4 +76,44 @@ export function formatPostDate(date: Date): string {
 
 export function toIsoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
+}
+
+/** One entry in a writing list: a dated post or an evergreen essay. */
+export type WritingItem = {
+  href: string;
+  title: string;
+  blurb: string;
+  date?: Date;
+  topics: TopicSlug[];
+};
+
+/** Live dated posts (newest first), then evergreen essays. */
+export async function getWritingItems(): Promise<WritingItem[]> {
+  const posts = await getBlogPosts();
+  return [
+    ...posts.map((post) => ({
+      href: postPath(post),
+      title: post.data.title,
+      blurb: post.data.description,
+      date: post.data.date,
+      topics: post.data.topics as TopicSlug[],
+    })),
+    ...writing,
+  ];
+}
+
+export async function getTopicItems(topic: TopicSlug): Promise<WritingItem[]> {
+  return (await getWritingItems()).filter((item) => item.topics.includes(topic));
+}
+
+/** Topics with enough live items to deserve their own page. */
+export async function getLiveTopicSlugs(): Promise<TopicSlug[]> {
+  const items = await getWritingItems();
+  return topicSlugs.filter(
+    (slug) => items.filter((item) => item.topics.includes(slug)).length >= MIN_TOPIC_ITEMS,
+  );
+}
+
+export function topicPath(slug: TopicSlug): string {
+  return `/topics/${slug}`;
 }

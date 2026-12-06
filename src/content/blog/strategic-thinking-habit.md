@@ -2,6 +2,7 @@
 # confirmed publish date (America/New_York calendar date)
 title: "Strategic thinking is a weekly habit, not a workshop"
 date: 2026-12-18
+topics: ["strategy"]
 description: "A simple weekly loop for strategic thinking on complex programs, without a new framework or an offsite."
 ---
 

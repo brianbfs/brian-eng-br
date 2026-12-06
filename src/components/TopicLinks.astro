@@ -1,0 +1,26 @@
+---
+import { withBase } from "../data/site";
+import { getLiveTopicSlugs, topicPath } from "../data/blog";
+import { topics, type TopicSlug } from "../data/topics";
+
+interface Props {
+  topics: TopicSlug[];
+}
+
+const live = new Set(await getLiveTopicSlugs());
+const items = Astro.props.topics.filter((slug) => live.has(slug));
+---
+
+{
+  items.length > 0 && (
+    <p class="topic-links muted">
+      Topic:{" "}
+      {items.map((slug, i) => (
+        <>
+          {i > 0 && ", "}
+          <a href={withBase(topicPath(slug))}>{topics[slug].title}</a>
+        </>
+      ))}
+    </p>
+  )
+}

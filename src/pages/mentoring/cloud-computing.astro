@@ -1,5 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TopicLinks from "../../components/TopicLinks.astro";
+import RelatedWriting from "../../components/RelatedWriting.astro";
+import { topics as topicData } from "../../data/topics";
 import { withBase } from "../../data/site";
 
 const title = "Basic Cloud Computing Concepts";
@@ -7,10 +10,13 @@ const description =
   "A plain-language intro to cloud computing: core traits, IaaS, PaaS and SaaS, deployment models, benefits, and security, plus a downloadable beginner’s guide.";
 const pdfPath = withBase("/files/Understanding-Cloud-Computing-A-Beginners-Guide.pdf");
 
+const topicList = ["ai-infrastructure"] as const;
+
 const article = {
   "@type": "Article",
   headline: title,
   description,
+  articleSection: topicData[topicList[0]].title,
 };
 ---
 
@@ -28,6 +34,7 @@ const article = {
 >
   <article class="prose-wrap essay">
     <h1>Basic Cloud Computing Concepts</h1>
+    <TopicLinks topics={[...topicList]} />
     <p>
       Cloud computing is a way to use servers, storage, databases, networking, and
       software over the internet, instead of standing all of that up yourself. This
@@ -137,5 +144,6 @@ const article = {
       <code>2Understanding-Cloud-Computing-A-Beginners-Guide.pdf</code>.
       It is hosted here as a first-party file.
     </p>
+    <RelatedWriting topics={[...topicList]} currentHref="/mentoring/cloud-computing" />
   </article>
 </Base>

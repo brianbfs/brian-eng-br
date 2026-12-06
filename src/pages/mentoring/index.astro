@@ -2,9 +2,11 @@
 import Base from "../../layouts/Base.astro";
 import { withBase } from "../../data/site";
 import { mentoringIntro, mentoringPersonalNote, writing } from "../../data/writing";
-import { getBlogPosts, formatPostDate, postPath, toIsoDate } from "../../data/blog";
+import { getBlogPosts, formatPostDate, getLiveTopicSlugs, postPath, toIsoDate, topicPath } from "../../data/blog";
+import { topics } from "../../data/topics";
 
 const posts = await getBlogPosts();
+const liveTopics = await getLiveTopicSlugs();
 
 const description =
   "Essays and notes by Brian Silva, PMP, on behavioral interviews, strategic thinking, cloud basics, and infrastructure program leadership.";
@@ -26,6 +28,18 @@ const description =
     <p class="muted">
       <a href={withBase("/rss.xml")}>RSS feed</a>
     </p>
+
+    {
+      liveTopics.length > 0 && (
+        <ul class="topic-chips" aria-label="Topics">
+          {liveTopics.map((slug) => (
+            <li>
+              <a href={withBase(topicPath(slug))}>{topics[slug].title}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
 
     {
       posts.length > 0 && (
