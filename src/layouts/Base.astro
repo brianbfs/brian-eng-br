@@ -80,12 +80,21 @@ const breadcrumbList =
   breadcrumbs.length > 0
     ? {
         "@type": "BreadcrumbList",
-        itemListElement: breadcrumbs.map((crumb, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name: crumb.name,
-          item: canonicalUrl(crumb.path),
-        })),
+        "@id": `${canonical}#breadcrumb`,
+        itemListElement: breadcrumbs.map((crumb, i) => {
+          const url = canonicalUrl(crumb.path);
+          return {
+            "@type": "ListItem",
+            position: i + 1,
+            name: crumb.name,
+            item: {
+              "@type": "WebPage",
+              "@id": url,
+              name: crumb.name,
+              url,
+            },
+          };
+        }),
       }
     : undefined;
 
@@ -97,7 +106,7 @@ const extras = [schema].flat().filter(Boolean).map((node) => {
     ...n,
     url: canonical,
     image: ogImage,
-    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical, name: pageTitle, url: canonical },
     author: { "@id": personId },
   };
 });

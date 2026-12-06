@@ -27,5 +27,3 @@ None of this requires a slogan. It requires enough technical literacy to ask bet
 ## What this is not
 
 This is not an architecture brief, not an AWS product discussion, and not a promise about any particular project. If you are looking for sanitized case studies with metrics, I do not publish those here.
-
-If you want to talk about program leadership, interviews, or a speaking format that stays at this level of detail, use the [contact page](/contact/).

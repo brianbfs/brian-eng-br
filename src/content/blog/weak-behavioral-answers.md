@@ -26,5 +26,3 @@ STAR (Situation, Task, Action, Result) is a useful check, not a script. If the A
 ## What I am not saying
 
 I am not saying you should perform or inflate. I am saying the interviewer can only work with what you say. Give them distinct examples, a clear personal action, and a result they can follow. That is enough to make the conversation about the work.
-
-If you want to talk about interview prep or mentoring, you can [contact me](/contact/).

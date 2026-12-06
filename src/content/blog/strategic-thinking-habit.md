@@ -28,5 +28,3 @@ Suppose a program can hold a date only by narrowing a later test window, or keep
 ## What to drop
 
 Drop the idea that strategy is a personality trait. It is closer to hygiene: regular, slightly inconvenient, and obvious in the people who skip it. Drop also the urge to retell a heroic project. If you cannot explain the choice without naming a site, a customer, or an unreleased product, you are in the wrong story. Tell the tradeoff instead.
-
-If you want to discuss this kind of work, [get in touch](/contact/).
