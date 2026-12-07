@@ -3,7 +3,7 @@
 title: "What weak behavioral answers have in common"
 date: 2026-12-04
 topics: ["interviews-careers"]
-description: "The usual problems in behavioral interviews are repetition, vague 'we,' and missing results — and they are fixable before you walk in."
+description: "Behavioral interviews usually go wrong in the same three ways: a repeated story, a vague “we,” and no visible result. All three are fixable before you walk in."
 ---
 
 Most weak behavioral interviews I have sat in did not fail for lack of experience. They failed because the answers were hard to use. The same story appeared three times. The action was “we.” The result was a feeling, not a fact.

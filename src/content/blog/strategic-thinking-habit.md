@@ -3,12 +3,12 @@
 title: "Strategic thinking is a weekly habit, not a workshop"
 date: 2026-12-18
 topics: ["strategy"]
-description: "A simple weekly loop for strategic thinking on complex programs, without a new framework or an offsite."
+description: "A simple weekly loop for strategic thinking on complex programs: context, options, second-order effects, a decision, and a review — no new framework or offsite."
 ---
 
 Strategic thinking fails when it is reserved for offsites. On a live program, the useful version is smaller and more frequent: a pause to look past the immediate task before you commit the week.
 
-Harvard Business Review’s *Thinking Strategically* is still the book I point people to. I wrote a longer note on it [here](/mentoring/thinking-strategically/). This piece is about the habit, not the theory. Opinions are my own and do not represent my employer. I am not describing an internal process or a specific project.
+Harvard Business Review’s [*Thinking Strategically*](/books/) is still the book I point people to. I wrote a longer note on it in [Thinking Strategically](/mentoring/thinking-strategically/). This piece is about the habit, not the theory. Opinions are my own and do not represent my employer. I am not describing an internal process or a specific project.
 
 ## A weekly loop
 
