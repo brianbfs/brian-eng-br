@@ -29,9 +29,29 @@ export const books: Book[] = [
     href: "https://amzn.to/3YbwY5t",
   },
   {
+    title: "The Bed of Procrustes",
+    blurb: "Aphorisms on chance, ethics, and the cost of forcing reality to fit.",
+    href: "https://www.amazon.com/dp/0812982401?tag=brianbfs-20",
+  },
+  {
     title: "Principles",
     blurb: "A systematic, often blunt, approach to work and decisions.",
     href: "https://amzn.to/3VVMvTR",
+  },
+  {
+    title: "Essentialism",
+    blurb: "Doing less, but better, by choosing only what truly matters.",
+    href: "https://www.amazon.com/dp/0804137382?tag=brianbfs-20",
+  },
+  {
+    title: "Scrum",
+    blurb: "Short cycles, clear priorities, and faster delivery through iteration.",
+    href: "https://www.amazon.com/dp/038534645X?tag=brianbfs-20",
+  },
+  {
+    title: "Data Center Handbook",
+    blurb: "Planning, design, construction, and operations of modern data centers.",
+    href: "https://www.amazon.com/dp/1119597501?tag=brianbfs-20",
   },
   {
     title: "Decisive",
@@ -47,6 +67,16 @@ export const books: Book[] = [
     title: "How to Talk to Anybody",
     blurb: "Everyday conversation skills.",
     href: "https://amzn.to/3XUbDNI",
+  },
+  {
+    title: "Crucial Conversations",
+    blurb: "How to speak honestly and stay respectful when stakes are high.",
+    href: "https://www.amazon.com/dp/1260474186?tag=brianbfs-20",
+  },
+  {
+    title: "On Writing Well",
+    blurb: "Clear, concise nonfiction writing, stripped of clutter.",
+    href: "https://www.amazon.com/dp/0060891548?tag=brianbfs-20",
   },
   {
     title: "The 7 Habits of Highly Effective People",
@@ -67,6 +97,11 @@ export const books: Book[] = [
     title: "Start with Why",
     blurb: "Purpose as a way to lead, not a slogan.",
     href: "https://amzn.to/3zuxiBZ",
+  },
+  {
+    title: "The Meaning Revolution",
+    blurb: "Leadership built on purpose, trust, and conscious communication.",
+    href: "https://www.amazon.com/dp/1524760730?tag=brianbfs-20",
   },
   {
     title: "Thinking Strategically",
